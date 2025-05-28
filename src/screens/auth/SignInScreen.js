@@ -86,7 +86,9 @@ const SignInScreen = ({navigation}) => {
 
             <CustomButton
               title="Sign in"
-              onPress={() => {}}
+              onPress={() => {
+                navigation.navigate('Dashboard');
+              }}
               btnStyle={{marginTop: hp('1%')}}
             />
 

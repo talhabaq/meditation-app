@@ -8,6 +8,7 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   Image,
+  ScrollView,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
@@ -18,6 +19,7 @@ import CustomHeader from '../../components/CustomHeader';
 import CustomInput from '../../components/CustomInput';
 import CustomButton from '../../components/CustomButton';
 import colors from '../../constants/colors';
+import CustomSectionHeading from '../../components/CustomSectionHeading';
 
 const ForgetPassword = ({navigation}) => {
   const [screenIndex, setScreenIndex] = useState(0);
@@ -44,11 +46,13 @@ const ForgetPassword = ({navigation}) => {
       case 0:
         return (
           <>
-            <Text style={styles.title}>Forgotten Password</Text>
-            <Text style={styles.desc}>
-              Please enter an email address that you used to create account with
-              so we can send you an email to reset your password.
-            </Text>
+            <CustomSectionHeading
+              title={'Forgotten Password'}
+              subtitle={
+                'Please enter an email address that you used to create account with so we can send you an email to reset your password.'
+              }
+              style={{marginTop: hp('5%')}}
+            />
             <CustomInput
               placeholder="Email"
               value={email}
@@ -56,18 +60,24 @@ const ForgetPassword = ({navigation}) => {
               keyboardType="email-address"
               autoCapitalize="none"
             />
-            <CustomButton title="Send email" onPress={handleEmailSubmit} />
+            <CustomButton
+              title="Send email"
+              onPress={handleEmailSubmit}
+              btnStyle={{marginTop: hp(50)}}
+            />
           </>
         );
 
       case 1:
         return (
           <>
-            <Text style={styles.title}>Create New Password</Text>
-            <Text style={styles.desc}>
-              Your new password must be different from your previously used
-              password.
-            </Text>
+            <CustomSectionHeading
+              title={'Create New Password'}
+              subtitle={
+                'Your new password must be different from your previously used password.'
+              }
+              style={{marginTop: hp('5%')}}
+            />
             <CustomInput
               placeholder="Password"
               value={newPass}
@@ -85,6 +95,7 @@ const ForgetPassword = ({navigation}) => {
             <CustomButton
               title="Reset Password"
               onPress={handleResetPassword}
+              btnStyle={{marginTop: hp(45)}}
             />
           </>
         );
@@ -93,11 +104,15 @@ const ForgetPassword = ({navigation}) => {
         return (
           <View style={styles.centered}>
             <SuccessSVG
-              width={wp('40%')}
-              height={wp('40%')}
+              width={wp('100%')}
+              height={wp('100%')}
               style={styles.successImage}
             />
-            <CustomButton title="OK" onPress={handleSuccessOk} />
+            <CustomButton
+              title="OK"
+              onPress={handleSuccessOk}
+              btnStyle={{marginTop: hp(10)}}
+            />
           </View>
         );
       default:
@@ -111,10 +126,10 @@ const ForgetPassword = ({navigation}) => {
       behavior={Platform.OS === 'ios' ? 'padding' : null}
       keyboardVerticalOffset={hp('6%')}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.container}>
+        <ScrollView style={styles.container}>
           <CustomHeader />
           {renderScreen()}
-        </View>
+        </ScrollView>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>
   );
@@ -126,17 +141,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
     paddingTop: hp('2%'),
-  },
-  title: {
-    fontSize: wp('6%'),
-    fontWeight: '700',
-    color: colors.text,
-    marginBottom: hp('1.5%'),
-  },
-  desc: {
-    color: colors.gray,
-    fontSize: wp('4%'),
-    marginBottom: hp('3%'),
   },
   centered: {
     flex: 1,

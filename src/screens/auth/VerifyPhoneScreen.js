@@ -9,7 +9,10 @@ import {
   Keyboard,
   ScrollView,
 } from 'react-native';
-import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
 import colors from '../../constants/colors';
 import CustomHeader from '../../components/CustomHeader';
 import CustomSectionHeading from '../../components/CustomSectionHeading';
@@ -23,16 +26,14 @@ const VerifyPhoneScreen = ({navigation}) => {
     <KeyboardAvoidingView
       style={{flex: 1}}
       behavior={Platform.OS === 'ios' ? 'padding' : null}
-      keyboardVerticalOffset={hp('6%')}
-    >
+      keyboardVerticalOffset={hp('6%')}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
           <CustomHeader />
 
           <ScrollView
             contentContainerStyle={styles.scrollArea}
-            keyboardShouldPersistTaps="handled"
-          >
+            keyboardShouldPersistTaps="handled">
             <CustomSectionHeading
               title="Phone Number"
               subtitle="We’re going to send you a verification code."
@@ -44,7 +45,7 @@ const VerifyPhoneScreen = ({navigation}) => {
           <View style={styles.buttonWrapper}>
             <CustomButton
               title="Verify"
-              onPress={() => navigation.navigate('OTPVerifyScreen')}
+              onPress={() => navigation.navigate('SignUpOnboarding')}
             />
           </View>
         </View>
@@ -58,12 +59,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
- 
   },
   scrollArea: {
     flexGrow: 1,
     justifyContent: 'flex-start',
-       marginTop:hp(5)
+    marginTop: hp(5),
   },
   buttonWrapper: {
     marginBottom: hp('4%'),

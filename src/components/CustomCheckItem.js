@@ -10,7 +10,10 @@ import CheckOff from '../assets/svgs/CheckOff.svg';
 
 const CustomCheckItem = ({checked, onPress, children}) => {
   return (
-    <TouchableOpacity onPress={onPress} style={styles.row} activeOpacity={0.7}>
+    <TouchableOpacity
+      onPress={onPress}
+      style={[styles.row, checked ? styles.rowSelected : null]}
+      activeOpacity={0.7}>
       <View style={styles.icon}>
         {checked ? (
           <CheckOn width={wp('5.5%')} height={wp('5.5%')} />
@@ -26,18 +29,23 @@ const CustomCheckItem = ({checked, onPress, children}) => {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: hp('4%'),
-    paddingRight: wp('4%'),
+    alignItems: 'center',
+    paddingVertical: hp('2%'),
+    paddingHorizontal: wp('4%'),
+    borderRadius: wp('3%'),
+    marginBottom: hp('2%'),
+    backgroundColor: 'transparent',
+  },
+  rowSelected: {
+    backgroundColor: colors.selected, // or use colors.primary
   },
   icon: {
     marginRight: wp('3%'),
-    marginTop: hp('0.5%'),
+    marginTop: hp('0.2%'),
   },
   text: {
     color: colors.text,
     fontSize: wp('3.8%'),
-    lineHeight: hp('2.8%'),
     flex: 1,
   },
 });
