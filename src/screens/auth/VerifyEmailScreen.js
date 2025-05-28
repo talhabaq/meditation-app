@@ -50,7 +50,7 @@ const VerifyEmailScreen = ({navigation}) => {
           <View style={styles.buttonWrapper}>
             <CustomButton
               title="Verify"
-              onPress={() => navigation.navigate('EmailOTPVerifyScreen')}
+              onPress={() => navigation.navigate('SignUpOnboarding')}
             />
           </View>
         </View>

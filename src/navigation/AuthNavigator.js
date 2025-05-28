@@ -9,6 +9,8 @@ import VerifyPhoneScreen from '../screens/auth/VerifyPhoneScreen';
 import VerifyEmailScreen from '../screens/auth/VerifyEmailScreen';
 import SignInScreen from '../screens/auth/SignInScreen';
 import ForgetPassword from '../screens/auth/ForgetPassword';
+import SignUpOnboarding from '../screens/auth/SignUpOnboarding';
+import DashboardStack from './DashboardStack';
 
 const Stack = createNativeStackNavigator();
 
@@ -27,6 +29,8 @@ export default function AuthNavigator() {
       <Stack.Screen name="VerifyEmailScreen" component={VerifyEmailScreen} />
       <Stack.Screen name="SignInScreen" component={SignInScreen} />
       <Stack.Screen name="ForgetPassword" component={ForgetPassword} />
+      <Stack.Screen name="SignUpOnboarding" component={SignUpOnboarding} />
+      <Stack.Screen name="Dashboard" component={DashboardStack} />
     </Stack.Navigator>
   );
 }

@@ -1,11 +1,11 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import {useNavigation} from '@react-navigation/native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import {useNavigation} from '@react-navigation/native';
 import colors from '../constants/colors';
 
 const CustomHeader = ({title}) => {
@@ -27,12 +27,12 @@ const CustomHeader = ({title}) => {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    paddingTop: hp('2%'), // for status bar
-    paddingBottom: hp('%'),
+    paddingTop: hp('2%'),
+    paddingBottom: hp('1%'),
     paddingHorizontal: wp('4%'),
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'transparent', // inherit parent bg
+    backgroundColor: 'transparent',
   },
   backButton: {
     right: wp(4),
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
     flex: 1,
-    marginRight: wp('6%'), // to balance back icon space
+    marginRight: wp('6%'),
   },
 });
 

@@ -116,7 +116,7 @@ const OnboardingScreen = ({navigation}) => {
           }
           onPress={handleNext}
         />
-        <TouchableOpacity onPress={() => navigation.replace('SignInScreen')}>
+        <TouchableOpacity onPress={() => navigation.navigate('SignInScreen')}>
           <Text style={styles.signin}>Sign in</Text>
         </TouchableOpacity>
       </View>
