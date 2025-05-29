@@ -15,6 +15,8 @@ const CustomInput = ({
   secureTextEntry = false,
   showEyeIcon = false,
   inputStyle = {},
+  leftIcon: LeftIcon,
+  rightIcon: RightIcon,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -27,8 +29,15 @@ const CustomInput = ({
         isFocused && {borderColor: colors.primary},
         inputStyle,
       ]}>
+      {/* Left Icon */}
+      {LeftIcon && (
+        <View style={styles.iconWrapper}>
+          <LeftIcon width={wp('5.5%')} height={wp('5.5%')} />
+        </View>
+      )}
+      {/* Text Input */}
       <TextInput
-        style={styles.input}
+        style={[styles.input, {marginLeft: LeftIcon ? wp('2%') : 0}]}
         placeholder={placeholder}
         placeholderTextColor={colors.gray}
         value={value}
@@ -38,8 +47,9 @@ const CustomInput = ({
         onBlur={() => setIsFocused(false)}
         {...rest}
       />
-
-      {showEyeIcon && (
+      {/* Right Icon / Eye Icon */}
+      // Inside CustomInput.js (update this part)
+      {showEyeIcon ? (
         <TouchableOpacity onPress={() => setHidePassword(!hidePassword)}>
           {hidePassword ? (
             <EyeOff width={wp('5.5%')} height={wp('5.5%')} />
@@ -47,7 +57,11 @@ const CustomInput = ({
             <EyeOn width={wp('5.5%')} height={wp('5.5%')} />
           )}
         </TouchableOpacity>
-      )}
+      ) : RightIcon ? (
+        <TouchableOpacity onPress={rest.onRightIconPress}>
+          <RightIcon width={wp('5.5%')} height={wp('5.5%')} />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };
@@ -71,6 +85,10 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.text,
     fontSize: wp('4%'),
+  },
+  iconWrapper: {
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 
