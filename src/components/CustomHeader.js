@@ -8,16 +8,18 @@ import {
 } from 'react-native-responsive-screen';
 import colors from '../constants/colors';
 
-const CustomHeader = ({title}) => {
+const CustomHeader = ({title, style = {}, backIcon = true}) => {
   const navigation = useNavigation();
 
   return (
-    <View style={styles.container}>
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}>
-        <Ionicons name="chevron-back" size={wp('6%')} color={colors.text} />
-      </TouchableOpacity>
+    <View style={[styles.container, style]}>
+      {backIcon && (
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}>
+          <Ionicons name="chevron-back" size={wp('6%')} color={colors.text} />
+        </TouchableOpacity>
+      )}
 
       {title ? <Text style={styles.title}>{title}</Text> : null}
     </View>
