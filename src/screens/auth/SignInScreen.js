@@ -14,12 +14,12 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
 
-import colors from '../../constants/colors';
 import CustomHeader from '../../components/CustomHeader';
 import CustomButton from '../../components/CustomButton';
 import CustomInput from '../../components/CustomInput';
-
 import AppleIcon from '../../assets/svgs/AppleIcon.svg';
 import GoogleIcon from '../../assets/svgs/GoogleIcon.svg';
 import CustomSectionHeading from '../../components/CustomSectionHeading';
@@ -28,13 +28,16 @@ const SignInScreen = ({navigation}) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   return (
     <KeyboardAvoidingView
       style={{flex: 1}}
       behavior={Platform.OS === 'ios' ? 'padding' : null}
       keyboardVerticalOffset={hp('6%')}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.container}>
+        <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
           <CustomHeader title="Sign In" />
 
           <ScrollView
@@ -51,21 +54,36 @@ const SignInScreen = ({navigation}) => {
             <CustomButton
               title="Continue with Apple"
               useGradient={false}
-              btnStyle={styles.socialBtn}
+              btnStyle={[
+                styles.socialBtn,
+                {backgroundColor: themeColors.buttongray},
+              ]}
               leftIcon={<AppleIcon width={wp('5%')} height={wp('5%')} />}
             />
             <CustomButton
               title="Continue with Google"
               useGradient={false}
-              btnStyle={[styles.socialBtn, {marginTop: hp('1.5%')}]}
+              btnStyle={[
+                styles.socialBtn,
+                {
+                  marginTop: hp('1.5%'),
+                  backgroundColor: themeColors.buttongray,
+                },
+              ]}
               leftIcon={<GoogleIcon width={wp('5%')} height={wp('5%')} />}
             />
 
             {/* Divider */}
             <View style={styles.dividerRow}>
-              <View style={styles.line} />
-              <Text style={styles.orText}>Or sign up with email</Text>
-              <View style={styles.line} />
+              <View
+                style={[styles.line, {backgroundColor: themeColors.gray}]}
+              />
+              <Text style={[styles.orText, {color: themeColors.gray}]}>
+                Or sign up with email
+              </Text>
+              <View
+                style={[styles.line, {backgroundColor: themeColors.gray}]}
+              />
             </View>
 
             {/* Email / Password Inputs */}
@@ -86,21 +104,27 @@ const SignInScreen = ({navigation}) => {
 
             <CustomButton
               title="Sign in"
-              onPress={() => {
-                navigation.navigate('Dashboard');
-              }}
+              onPress={() => navigation.navigate('Dashboard')}
               btnStyle={{marginTop: hp('1%')}}
             />
 
             <TouchableOpacity
               onPress={() => navigation.navigate('ForgetPassword')}>
-              <Text style={styles.forgotText}>Forgot password?</Text>
+              <Text style={[styles.forgotText, {color: themeColors.primary}]}>
+                Forgot password?
+              </Text>
             </TouchableOpacity>
 
-            <Text style={styles.bottomText}>
+            <Text style={[styles.bottomText, {color: themeColors.gray}]}>
               Don’t have an account?{' '}
               <Text
-                style={styles.linkText}
+                style={[
+                  styles.linkText,
+                  {
+                    color: themeColors.primary,
+                    textDecorationColor: themeColors.primary,
+                  },
+                ]}
                 onPress={() => navigation.navigate('SignUpScreen')}>
                 Sign Up
               </Text>
@@ -115,7 +139,6 @@ const SignInScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
   },
   scrollArea: {
@@ -123,13 +146,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     marginTop: hp(5),
   },
-  subtitle: {
-    fontSize: wp('4%'),
-    color: colors.gray,
-    marginVertical: hp('2%'),
-  },
   socialBtn: {
-    backgroundColor: '#1D2433',
     width: wp('90%'),
     height: hp('8%'),
     borderRadius: wp('3%'),
@@ -142,15 +159,12 @@ const styles = StyleSheet.create({
   line: {
     flex: 1,
     height: 1,
-    backgroundColor: '#3B4557',
   },
   orText: {
-    color: colors.gray,
     marginHorizontal: wp('2%'),
     fontSize: wp('3.5%'),
   },
   forgotText: {
-    color: colors.primary,
     textAlign: 'center',
     marginTop: hp('2%'),
     fontSize: wp('3.8%'),
@@ -158,12 +172,10 @@ const styles = StyleSheet.create({
   },
   bottomText: {
     marginTop: hp('4%'),
-    color: colors.gray,
     textAlign: 'center',
     fontSize: wp('3.8%'),
   },
   linkText: {
-    color: colors.primary,
     fontWeight: '600',
     textDecorationLine: 'underline',
   },

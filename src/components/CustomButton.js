@@ -5,7 +5,8 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import colors from '../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../constants/colors';
 
 const CustomButton = ({
   title = 'Next',
@@ -15,11 +16,14 @@ const CustomButton = ({
   useGradient = true,
   leftIcon = null,
 }) => {
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   const ButtonContent = () => (
     <View style={styles.contentRow}>
       {leftIcon && <View style={styles.iconWrapper}>{leftIcon}</View>}
       <Text
-        style={[styles.buttonText, textStyle]}
+        style={[styles.buttonText, {color: themeColors.text}, textStyle]}
         numberOfLines={1}
         ellipsizeMode="tail">
         {title}
@@ -41,7 +45,11 @@ const CustomButton = ({
           <ButtonContent />
         </LinearGradient>
       ) : (
-        <View style={[styles.nonGradient]}>
+        <View
+          style={[
+            styles.nonGradient,
+            {backgroundColor: themeColors.buttongray},
+          ]}>
           <ButtonContent />
         </View>
       )}
@@ -67,7 +75,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#1D2433',
     borderRadius: wp('3%'),
   },
   contentRow: {
@@ -81,7 +88,6 @@ const styles = StyleSheet.create({
     marginRight: wp('2.5%'),
   },
   buttonText: {
-    color: colors.text,
     fontWeight: '700',
     fontSize: wp('4.2%'),
     textAlignVertical: 'center',

@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
+import {useSelector} from 'react-redux';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -18,9 +19,9 @@ import CustomInput from '../../components/CustomInput';
 import CustomButton from '../../components/CustomButton';
 import SearchIcon from '../../assets/svgs/Search.svg';
 import FilterIcon from '../../assets/svgs/Filter.svg';
-import Cactus from '../../assets/svgs/Cactus.svg'; // Your SVG for empty state
+import Cactus from '../../assets/svgs/Cactus.svg';
 import Slider from '@react-native-community/slider';
-import colors from '../../constants/colors';
+import themeColors from '../../constants/colors';
 
 const DATA = [
   {
@@ -95,6 +96,11 @@ const suggestions = [
 ];
 
 const Discover = () => {
+  const theme = useSelector(state => state.theme.theme);
+  const colors = themeColors[theme];
+  const styles = getStyles(colors);
+  const modalStyles = getModalStyles(colors);
+
   const [searchText, setSearchText] = useState('');
   const [isModalVisible, setModalVisible] = useState(false);
   const [intensity, setIntensity] = useState('Beginner');
@@ -255,8 +261,8 @@ const Discover = () => {
                   maximumValue={40}
                   step={1}
                   value={durationRange.min}
-                  minimumTrackTintColor="#22C55E"
-                  maximumTrackTintColor="#475569"
+                  minimumTrackTintColor={colors.primary}
+                  maximumTrackTintColor={colors.gray}
                   onValueChange={val =>
                     setDurationRange({...durationRange, min: val})
                   }
@@ -267,18 +273,15 @@ const Discover = () => {
                   maximumValue={40}
                   step={1}
                   value={durationRange.max}
-                  minimumTrackTintColor="#22C55E"
-                  maximumTrackTintColor="#475569"
+                  minimumTrackTintColor={colors.primary}
+                  maximumTrackTintColor={colors.gray}
                   onValueChange={val =>
                     setDurationRange({...durationRange, max: val})
                   }
                 />
               </View>
 
-              <CustomButton
-                title="Apply Filter"
-                onPress={() => toggleModal()}
-              />
+              <CustomButton title="Apply Filter" onPress={toggleModal} />
 
               <TouchableOpacity
                 onPress={() => {
@@ -296,152 +299,154 @@ const Discover = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.bg,
-    paddingTop: hp('5%'),
-  },
-  browseText: {
-    color: 'white',
-    fontSize: wp('4.5%'),
-    fontWeight: 'bold',
-    paddingHorizontal: wp('5%'),
-    marginBottom: hp('1%'),
-  },
-  listContainer: {
-    paddingHorizontal: wp('4%'),
-    paddingBottom: hp('2%'),
-  },
-  row: {
-    justifyContent: 'space-between',
-  },
-  card: {
-    width: wp('42%'),
-    height: hp('17%'),
-    borderRadius: wp('4%'),
-    overflow: 'hidden',
-    marginBottom: hp('2%'),
-    padding: wp('3%'),
-    justifyContent: 'space-between',
-  },
-  cardImage: {
-    resizeMode: 'cover',
-    borderRadius: wp('4%'),
-  },
-  cardTitle: {
-    color: 'white',
-    fontSize: wp('4.2%'),
-    fontWeight: 'bold',
-  },
-  cardSubtitle: {
-    color: colors.text,
-    fontSize: wp('3.5%'),
-  },
-  emptyContainer: {
-    alignItems: 'center',
-    paddingHorizontal: wp('6%'),
-    marginTop: hp('5%'),
-  },
-  emptyTitle: {
-    fontSize: wp('6%'),
-    fontWeight: 'bold',
-    color: 'white',
-    marginTop: hp('2%'),
-  },
-  emptySubtitle: {
-    fontSize: wp('4%'),
-    color: '#94A3B8',
-    marginBottom: hp('3%'),
-  },
-  suggestionsContainer: {
-    width: '100%',
-    marginTop: hp('5%'),
-  },
-  suggestionLabel: {
-    color: '#CBD5E1',
-    fontSize: wp('4%'),
-    marginBottom: hp('1%'),
-  },
-  suggestionList: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-  },
-  suggestionTag: {
-    backgroundColor: '#1E293B',
-    paddingVertical: hp('0.8%'),
-    paddingHorizontal: wp('4%'),
-    borderRadius: wp('3%'),
-    margin: wp('1%'),
-  },
-  suggestionText: {
-    color: 'white',
-    fontSize: wp('3.5%'),
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#0F172A',
-    borderTopLeftRadius: wp('6%'),
-    borderTopRightRadius: wp('6%'),
-    padding: wp('5%'),
-    maxHeight: hp('80%'),
-  },
-  modalClose: {
-    alignSelf: 'flex-end',
-    marginBottom: hp('1%'),
-    marginTop: hp('0.5%'),
-  },
-  modalCloseText: {
-    color: '#94A3B8',
-    fontSize: wp('6%'),
-  },
-});
+const getStyles = colors =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.bg,
+      paddingTop: hp('5%'),
+    },
+    browseText: {
+      color: colors.text,
+      fontSize: wp('4.5%'),
+      fontWeight: 'bold',
+      paddingHorizontal: wp('5%'),
+      marginBottom: hp('1%'),
+    },
+    listContainer: {
+      paddingHorizontal: wp('4%'),
+      paddingBottom: hp('2%'),
+    },
+    row: {
+      justifyContent: 'space-between',
+    },
+    card: {
+      width: wp('42%'),
+      height: hp('17%'),
+      borderRadius: wp('4%'),
+      overflow: 'hidden',
+      marginBottom: hp('2%'),
+      padding: wp('3%'),
+      justifyContent: 'space-between',
+    },
+    cardImage: {
+      resizeMode: 'cover',
+      borderRadius: wp('4%'),
+    },
+    cardTitle: {
+      color: colors.text,
+      fontSize: wp('4.2%'),
+      fontWeight: 'bold',
+    },
+    cardSubtitle: {
+      color: colors.gray,
+      fontSize: wp('3.5%'),
+    },
+    emptyContainer: {
+      alignItems: 'center',
+      paddingHorizontal: wp('6%'),
+      marginTop: hp('5%'),
+    },
+    emptyTitle: {
+      fontSize: wp('6%'),
+      fontWeight: 'bold',
+      color: colors.text,
+      marginTop: hp('2%'),
+    },
+    emptySubtitle: {
+      fontSize: wp('4%'),
+      color: colors.gray,
+      marginBottom: hp('3%'),
+    },
+    suggestionsContainer: {
+      width: '100%',
+      marginTop: hp('5%'),
+    },
+    suggestionLabel: {
+      color: colors.gray,
+      fontSize: wp('4%'),
+      marginBottom: hp('1%'),
+    },
+    suggestionList: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+    },
+    suggestionTag: {
+      backgroundColor: colors.buttongray,
+      paddingVertical: hp('0.8%'),
+      paddingHorizontal: wp('4%'),
+      borderRadius: wp('3%'),
+      margin: wp('1%'),
+    },
+    suggestionText: {
+      color: colors.text,
+      fontSize: wp('3.5%'),
+    },
+    modalOverlay: {
+      flex: 1,
+      backgroundColor: 'rgba(0,0,0,0.5)',
+      justifyContent: 'flex-end',
+    },
+    modalContainer: {
+      backgroundColor: colors.bg,
+      borderTopLeftRadius: wp('6%'),
+      borderTopRightRadius: wp('6%'),
+      padding: wp('5%'),
+      maxHeight: hp('80%'),
+    },
+    modalClose: {
+      alignSelf: 'flex-end',
+      marginBottom: hp('1%'),
+      marginTop: hp('0.5%'),
+    },
+    modalCloseText: {
+      color: colors.gray,
+      fontSize: wp('6%'),
+    },
+  });
 
-const modalStyles = StyleSheet.create({
-  label: {
-    color: 'white',
-    fontSize: wp('4.5%'),
-    marginBottom: hp('1%'),
-  },
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'flex-start',
-    marginBottom: hp('1.5%'),
-  },
-  tag: {
-    paddingVertical: hp('1%'),
-    paddingHorizontal: wp('4%'),
-    borderRadius: wp('4%'),
-    backgroundColor: '#1E293B',
-    marginRight: wp('2%'),
-    marginBottom: hp('1%'),
-  },
-  tagText: {
-    color: '#CBD5E1',
-    fontSize: wp('3.5%'),
-  },
-  activeTag: {
-    backgroundColor: '#22C55E',
-  },
-  activeTagText: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-  sliderRow: {
-    marginTop: hp('1%'),
-  },
-  clearText: {
-    color: '#94A3B8',
-    fontSize: wp('4%'),
-    textAlign: 'center',
-    marginTop: hp('1.5%'),
-    textDecorationLine: 'underline',
-  },
-});
+const getModalStyles = colors =>
+  StyleSheet.create({
+    label: {
+      color: colors.text,
+      fontSize: wp('4.5%'),
+      marginBottom: hp('1%'),
+    },
+    row: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'flex-start',
+      marginBottom: hp('1.5%'),
+    },
+    tag: {
+      paddingVertical: hp('1%'),
+      paddingHorizontal: wp('4%'),
+      borderRadius: wp('4%'),
+      backgroundColor: colors.buttongray,
+      marginRight: wp('2%'),
+      marginBottom: hp('1%'),
+    },
+    tagText: {
+      color: colors.text,
+      fontSize: wp('3.5%'),
+    },
+    activeTag: {
+      backgroundColor: colors.primary,
+    },
+    activeTagText: {
+      color: '#fff',
+      fontWeight: 'bold',
+    },
+    sliderRow: {
+      marginTop: hp('1%'),
+    },
+    clearText: {
+      color: colors.gray,
+      fontSize: wp('4%'),
+      textAlign: 'center',
+      marginTop: hp('1.5%'),
+      textDecorationLine: 'underline',
+    },
+  });
 
 export default Discover;

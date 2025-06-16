@@ -1,5 +1,3 @@
-// Optimized Progress.js (Single File)
-
 import React, {useState} from 'react';
 import {
   View,
@@ -9,6 +7,7 @@ import {
   ScrollView,
   Image,
 } from 'react-native';
+import {useSelector} from 'react-redux';
 import {Picker} from '@react-native-picker/picker';
 import {AnimatedCircularProgress} from 'react-native-circular-progress';
 import {BarChart} from 'react-native-chart-kit';
@@ -20,10 +19,14 @@ import {
 import Clock from '../../assets/svgs/Clock.svg';
 import Mic from '../../assets/svgs/Mic.svg';
 import Edit from '../../assets/svgs/Edit.svg';
-import colors from '../../constants/colors';
+import themeColors from '../../constants/colors';
 import CustomHeader from '../../components/CustomHeader';
 
 const Progress = () => {
+  const theme = useSelector(state => state.theme.theme);
+  const colors = themeColors[theme];
+  const styles = getStyles(colors);
+
   const [activeTab, setActiveTab] = useState('Day');
   const [showEdit, setShowEdit] = useState(false);
   const [mode, setMode] = useState('Unguided');
@@ -75,7 +78,11 @@ const Progress = () => {
             stroke: colors.selected,
           },
         }}
-        style={{marginTop: hp('1%'), borderRadius: 14, paddingRight: wp('4%')}}
+        style={{
+          marginTop: hp('1%'),
+          borderRadius: 14,
+          paddingRight: wp('4%'),
+        }}
       />
     </View>
   );
@@ -96,20 +103,8 @@ const Progress = () => {
           marginTop: hp('2%'),
         }}
       />
-      <Text
-        style={{
-          textAlign: 'center',
-          fontSize: wp('5%'),
-          fontWeight: 'bold',
-          color: colors.text,
-          marginTop: hp('2%'),
-        }}>
-        Lion’s breath
-      </Text>
-      <Text
-        style={{textAlign: 'center', fontSize: wp('3.5%'), color: colors.gray}}>
-        Sleep meditation
-      </Text>
+      <Text style={styles.sessionTitleCenter}>Lion’s breath</Text>
+      <Text style={styles.sessionSubCenter}>Sleep meditation</Text>
 
       <View style={styles.tabsWrapper}>
         {['Guided', 'Unguided'].map(t => (
@@ -150,10 +145,7 @@ const Progress = () => {
             <Picker.Item label={m} value={m} key={m} />
           ))}
         </Picker>
-        <Text
-          style={{color: colors.gray, fontSize: wp('4%'), marginTop: hp('2%')}}>
-          MIN
-        </Text>
+        <Text style={styles.minText}>MIN</Text>
       </View>
 
       <TouchableOpacity style={styles.saveBtn}>
@@ -161,15 +153,14 @@ const Progress = () => {
       </TouchableOpacity>
 
       <TouchableOpacity style={{marginTop: hp('2%')}}>
-        <Text style={{color: '#EF4444', textAlign: 'center'}}>
-          Delete session
-        </Text>
+        <Text style={styles.deleteText}>Delete session</Text>
       </TouchableOpacity>
     </ScrollView>
   );
 
   const renderTabContent = () => {
     if (showEdit) return renderEditSession();
+
     switch (activeTab) {
       case 'Day':
         return (
@@ -242,7 +233,7 @@ const Progress = () => {
 
   return (
     <View style={styles.container}>
-      <CustomHeader title={'Progress'} />
+      <CustomHeader title="Progress" />
       <View style={styles.tabsWrapper}>
         {['Day', 'Week', 'Month'].map(tab => (
           <TouchableOpacity
@@ -264,139 +255,157 @@ const Progress = () => {
   );
 };
 
-export default Progress;
+const getStyles = colors =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.bg,
+      paddingHorizontal: wp('5%'),
+    },
+    tabsWrapper: {
+      backgroundColor: colors.buttongray,
+      borderRadius: wp('8%'),
+      flexDirection: 'row',
+      padding: wp('2%'),
+      marginBottom: hp('2.5%'),
+      marginTop: hp('2%'),
+    },
+    tabItem: {
+      flex: 1,
+      paddingVertical: hp('1.2%'),
+      borderRadius: wp('6%'),
+      alignItems: 'center',
+    },
+    activeTabItem: {
+      backgroundColor: colors.primary,
+    },
+    tabItemText: {
+      color: colors.text,
+      fontSize: wp('4%'),
+      fontWeight: '500',
+    },
+    activeTabItemText: {
+      fontWeight: '600',
+    },
+    progressCard: {
+      alignItems: 'center',
+      padding: hp('2%'),
+      backgroundColor: colors.buttongray,
+      borderRadius: 16,
+      marginBottom: hp('3%'),
+    },
+    dateText: {
+      color: colors.text,
+      fontSize: wp('4.2%'),
+      marginBottom: hp('1.5%'),
+    },
+    percentText: {
+      color: colors.primary,
+      fontSize: wp('6%'),
+      fontWeight: 'bold',
+    },
+    sessionsSection: {
+      marginBottom: hp('3%'),
+    },
+    sessionsHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginBottom: hp('1.2%'),
+    },
+    sectionTitle: {
+      color: colors.text,
+      fontSize: wp('4.4%'),
+      fontWeight: '600',
+    },
+    sectionDuration: {
+      color: colors.gray,
+      fontSize: wp('3.8%'),
+    },
+    sessionCard: {
+      backgroundColor: colors.buttongray,
+      flexDirection: 'row',
+      alignItems: 'center',
+      padding: hp('1.5%'),
+      borderRadius: 14,
+      marginBottom: hp('1.5%'),
+    },
+    sessionImage: {
+      width: wp('12%'),
+      height: wp('12%'),
+      borderRadius: 10,
+      marginRight: wp('4%'),
+    },
+    sessionDetails: {
+      flex: 1,
+    },
+    sessionTitle: {
+      color: colors.text,
+      fontSize: wp('4.2%'),
+      fontWeight: '600',
+    },
+    sessionSub: {
+      color: colors.gray,
+      fontSize: wp('3.5%'),
+    },
+    iconRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginTop: hp('0.3%'),
+    },
+    chartCard: {
+      backgroundColor: colors.buttongray,
+      borderRadius: 18,
+      paddingVertical: hp('2.5%'),
+      paddingHorizontal: wp('4%'),
+      alignItems: 'center',
+      marginBottom: hp('3%'),
+    },
+    chartDate: {
+      color: colors.text,
+      fontSize: wp('4.2%'),
+      fontWeight: '500',
+      marginBottom: hp('1%'),
+    },
+    pickerRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-around',
+      alignItems: 'center',
+      marginTop: hp('2%'),
+    },
+    saveBtn: {
+      backgroundColor: colors.primary,
+      paddingVertical: hp('1.8%'),
+      borderRadius: 12,
+      marginTop: hp('3%'),
+    },
+    saveBtnText: {
+      textAlign: 'center',
+      color: colors.text,
+      fontSize: wp('4.4%'),
+      fontWeight: '600',
+    },
+    sessionTitleCenter: {
+      textAlign: 'center',
+      fontSize: wp('5%'),
+      fontWeight: 'bold',
+      color: colors.text,
+      marginTop: hp('2%'),
+    },
+    sessionSubCenter: {
+      textAlign: 'center',
+      fontSize: wp('3.5%'),
+      color: colors.gray,
+    },
+    minText: {
+      color: colors.gray,
+      fontSize: wp('4%'),
+      marginTop: hp('2%'),
+    },
+    deleteText: {
+      textAlign: 'center',
+      color: '#EF4444',
+      fontSize: wp('4%'),
+    },
+  });
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.bg,
-    paddingHorizontal: wp('5%'),
-  },
-  tabsWrapper: {
-    backgroundColor: colors.buttongray,
-    borderRadius: wp('8%'),
-    flexDirection: 'row',
-    padding: wp('2%'),
-    marginBottom: hp('2.5%'),
-    marginTop: hp('2%'),
-  },
-  tabItem: {
-    flex: 1,
-    paddingVertical: hp('1.2%'),
-    borderRadius: wp('6%'),
-    alignItems: 'center',
-  },
-  activeTabItem: {
-    backgroundColor: colors.primary,
-  },
-  tabItemText: {
-    color: colors.text,
-    fontSize: wp('4%'),
-    fontWeight: '500',
-  },
-  activeTabItemText: {
-    fontWeight: '600',
-  },
-  progressCard: {
-    alignItems: 'center',
-    padding: hp('2%'),
-    backgroundColor: colors.buttongray,
-    borderRadius: 16,
-    marginBottom: hp('3%'),
-  },
-  dateText: {
-    color: colors.text,
-    fontSize: wp('4.2%'),
-    marginBottom: hp('1.5%'),
-  },
-  percentText: {
-    color: colors.primary,
-    fontSize: wp('6%'),
-    fontWeight: 'bold',
-  },
-  sessionsSection: {
-    marginBottom: hp('3%'),
-  },
-  sessionsHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: hp('1.2%'),
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontSize: wp('4.4%'),
-    fontWeight: '600',
-  },
-  sectionDuration: {
-    color: colors.gray,
-    fontSize: wp('3.8%'),
-  },
-  sessionCard: {
-    backgroundColor: colors.buttongray,
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: hp('1.5%'),
-    borderRadius: 14,
-    marginBottom: hp('1.5%'),
-  },
-  sessionImage: {
-    width: wp('12%'),
-    height: wp('12%'),
-    borderRadius: 10,
-    marginRight: wp('4%'),
-  },
-  sessionDetails: {
-    flex: 1,
-  },
-  sessionTitle: {
-    color: colors.text,
-    fontSize: wp('4.2%'),
-    fontWeight: '600',
-  },
-  sessionSub: {
-    color: colors.gray,
-    fontSize: wp('3.5%'),
-  },
-  iconRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: hp('0.3%'),
-  },
-  chartCard: {
-    backgroundColor: colors.buttongray,
-    borderRadius: 18,
-    paddingVertical: hp('2.5%'),
-    paddingHorizontal: wp('4%'),
-    alignItems: 'center',
-    marginBottom: hp('3%'),
-  },
-  chartDate: {
-    color: colors.text,
-    fontSize: wp('4.2%'),
-    fontWeight: '500',
-    marginBottom: hp('1%'),
-  },
-  pickerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    marginTop: hp('2%'),
-  },
-  saveBtn: {
-    backgroundColor: colors.primary,
-    paddingVertical: hp('1.8%'),
-    borderRadius: 12,
-    marginTop: hp('3%'),
-  },
-  saveBtnText: {
-    textAlign: 'center',
-    color: colors.text,
-    fontSize: wp('4.4%'),
-    fontWeight: '600',
-  },
-  deleteText: {
-    textAlign: 'center',
-    color: '#EF4444',
-    fontSize: wp('4%'),
-  },
-});
+export default Progress;

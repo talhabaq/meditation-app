@@ -4,13 +4,18 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import colors from '../../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
+
 import CustomHeader from '../../components/CustomHeader';
 import CustomButton from '../../components/CustomButton';
 import CustomCheckItem from '../../components/CustomCheckItem';
 
 const TermsScreen = ({navigation}) => {
   const [checks, setChecks] = useState([true, true, false]);
+
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
 
   const toggleCheck = index => {
     const updated = [...checks];
@@ -23,18 +28,25 @@ const TermsScreen = ({navigation}) => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <CustomHeader />
 
-      <Text style={styles.heading}>Let’s get you started!</Text>
+      <Text style={[styles.heading, {color: themeColors.text}]}>
+        Let’s get you started!
+      </Text>
+
       <View style={{marginTop: hp(5)}}>
         <CustomCheckItem checked={checks[0]} onPress={() => toggleCheck(0)}>
           I agree to{' '}
-          <Text style={styles.link} onPress={() => Linking.openURL('#')}>
+          <Text
+            style={[styles.link, {color: themeColors.greentext}]}
+            onPress={() => Linking.openURL('#')}>
             Privacy Policy
           </Text>{' '}
           and{' '}
-          <Text style={styles.link} onPress={() => Linking.openURL('#')}>
+          <Text
+            style={[styles.link, {color: themeColors.greentext}]}
+            onPress={() => Linking.openURL('#')}>
             Terms of Use
           </Text>
           .
@@ -43,7 +55,9 @@ const TermsScreen = ({navigation}) => {
         <CustomCheckItem checked={checks[1]} onPress={() => toggleCheck(1)}>
           I agree to processing of my personal health data for providing me app
           functions. See more in{' '}
-          <Text style={styles.link} onPress={() => Linking.openURL('#')}>
+          <Text
+            style={[styles.link, {color: themeColors.greentext}]}
+            onPress={() => Linking.openURL('#')}>
             Privacy Policy
           </Text>
           .
@@ -54,6 +68,7 @@ const TermsScreen = ({navigation}) => {
           offerings via app or email.*
         </CustomCheckItem>
       </View>
+
       <CustomButton
         title="Accept all"
         onPress={acceptAll}
@@ -65,14 +80,14 @@ const TermsScreen = ({navigation}) => {
         useGradient={false}
         btnStyle={{
           marginTop: hp('1.5%'),
-          backgroundColor: colors.buttongray,
+          backgroundColor: themeColors.buttongray,
         }}
       />
 
-      <Text style={styles.footer}>
+      <Text style={[styles.footer, {color: themeColors.text}]}>
         *You can withdraw your consent anytime by contacting us at{' '}
         <Text
-          style={styles.link}
+          style={[styles.link, {color: themeColors.greentext}]}
           onPress={() => Linking.openURL('mailto:support@support.com')}>
           support@support.com
         </Text>
@@ -84,23 +99,19 @@ const TermsScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
     paddingTop: hp('3%'),
   },
   heading: {
-    color: colors.text,
     fontSize: wp('5.5%'),
     fontWeight: '700',
     marginBottom: hp('4%'),
     marginTop: hp('5%'),
   },
   link: {
-    color: colors.greentext,
     textDecorationLine: 'underline',
   },
   footer: {
-    color: colors.text,
     fontSize: wp('3.4%'),
     marginTop: hp('4%'),
     textAlign: 'center',

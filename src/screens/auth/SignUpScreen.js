@@ -4,7 +4,9 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import colors from '../../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
+
 import CustomHeader from '../../components/CustomHeader';
 import CustomButton from '../../components/CustomButton';
 import CustomInput from '../../components/CustomInput';
@@ -17,28 +19,44 @@ const SignUpScreen = ({navigation}) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <CustomHeader title="Sign Up" />
       <View style={{marginTop: hp('5%')}}>
         <CustomButton
           title="Continue with Apple"
           useGradient={false}
-          btnStyle={styles.socialBtn}
+          btnStyle={[
+            styles.socialBtn,
+            {backgroundColor: themeColors.buttongray},
+          ]}
           leftIcon={<AppleIcon width={wp('5%')} height={wp('5%')} />}
         />
         <CustomButton
           title="Continue with Google"
           useGradient={false}
-          btnStyle={[styles.socialBtn, {marginTop: hp('1.5%')}]}
+          btnStyle={[
+            styles.socialBtn,
+            {
+              marginTop: hp('1.5%'),
+              backgroundColor: themeColors.buttongray,
+            },
+          ]}
           leftIcon={<GoogleIcon width={wp('5%')} height={wp('5%')} />}
         />
       </View>
+
       <View style={styles.dividerRow}>
-        <View style={styles.line} />
-        <Text style={styles.orText}>Or sign up with email</Text>
-        <View style={styles.line} />
+        <View style={[styles.line, {backgroundColor: themeColors.gray}]} />
+        <Text style={[styles.orText, {color: themeColors.text}]}>
+          Or sign up with email
+        </Text>
+        <View style={[styles.line, {backgroundColor: themeColors.gray}]} />
       </View>
+
       <View style={{marginTop: hp('2%')}}>
         <CustomInput placeholder="Name" value={name} onChangeText={setName} />
         <CustomInput
@@ -54,18 +72,24 @@ const SignUpScreen = ({navigation}) => {
           showEyeIcon
         />
       </View>
+
       <CustomButton
         title="Create account"
-        onPress={() => {
-          navigation.navigate('VerifyAccountScreen');
-        }}
+        onPress={() => navigation.navigate('VerifyAccountScreen')}
         useGradient={true}
         btnStyle={{marginTop: hp('1.5%')}}
       />
-      <Text style={styles.bottomText}>
+
+      <Text style={[styles.bottomText, {color: themeColors.gray}]}>
         Already have an account?{' '}
         <Text
-          style={styles.linkText}
+          style={[
+            styles.linkText,
+            {
+              color: themeColors.primary,
+              textDecorationColor: themeColors.greentext,
+            },
+          ]}
           onPress={() => navigation.navigate('SignInScreen')}>
           Sign In
         </Text>
@@ -77,11 +101,10 @@ const SignUpScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
   },
   socialBtn: {
-    backgroundColor: colors.buttongray,
+    borderRadius: wp('3%'),
   },
   dividerRow: {
     flexDirection: 'row',
@@ -92,24 +115,19 @@ const styles = StyleSheet.create({
   line: {
     flex: 1,
     height: 1,
-    backgroundColor: '#64748B',
   },
   orText: {
-    color: colors.text,
     marginHorizontal: wp('2%'),
     fontSize: wp('3.5%'),
   },
   bottomText: {
     marginTop: hp('4%'),
-    color: colors.gray,
     textAlign: 'center',
     fontSize: wp('3.8%'),
   },
   linkText: {
-    color: colors.primary,
     fontWeight: '600',
     textDecorationLine: 'underline',
-    textDecorationColor: colors.greentext,
   },
 });
 

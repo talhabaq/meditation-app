@@ -7,6 +7,7 @@ import {
   Switch,
   TouchableOpacity,
 } from 'react-native';
+import {useSelector} from 'react-redux';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -14,62 +15,71 @@ import {
 
 import CustomHeader from '../../components/CustomHeader';
 import CustomButton from '../../components/CustomButton';
+import {lightTheme, darkTheme} from '../../constants/colors';
 
-import colors from '../../constants/colors';
 import EditIcon from '../../assets/svgs/Edit.svg';
-
 import SleepIcon from '../../assets/svgs/SleepIcon.svg';
 import MindIcon from '../../assets/svgs/MindIcon.svg';
 
 const GoalsAndProgramsScreen = ({navigation}) => {
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   const [betterSleep, setBetterSleep] = useState(true);
   const [reduceStress, setReduceStress] = useState(false);
   const [declutterMind, setDeclutterMind] = useState(false);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <CustomHeader title="Goals and programs" />
 
-      {/* My Goals */}
-      <Text style={styles.sectionTitle}>My goals</Text>
+      <Text style={[styles.sectionTitle, {color: themeColors.text}]}>
+        My goals
+      </Text>
+
+      {/* Goal: Mindfulness */}
       <View style={styles.goalRow}>
         <View style={styles.goalLeft}>
           <MindIcon width={wp('6%')} height={wp('6%')} />
-          <Text style={styles.goalLabel}>Mindfulness</Text>
+          <Text style={[styles.goalLabel, {color: themeColors.text}]}>
+            Mindfulness
+          </Text>
         </View>
         <View style={styles.goalRight}>
-          <Text style={styles.goalValue}>10 min / day</Text>
-          <TouchableOpacity onPress={() => console.log('Edit Mind')}>
-            <EditIcon
-              width={wp('5%')}
-              height={wp('5%')}
-              onPress={() => navigation.navigate('GoalSetupScreen')}
-            />
+          <Text style={[styles.goalValue, {color: themeColors.text}]}>
+            10 min / day
+          </Text>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('GoalSetupScreen')}>
+            <EditIcon width={wp('5%')} height={wp('5%')} />
           </TouchableOpacity>
         </View>
       </View>
 
+      {/* Goal: Sleep */}
       <View style={styles.goalRow}>
         <View style={styles.goalLeft}>
           <SleepIcon width={wp('6%')} height={wp('6%')} />
-          <Text style={styles.goalLabel}>Sleep</Text>
+          <Text style={[styles.goalLabel, {color: themeColors.text}]}>
+            Sleep
+          </Text>
         </View>
         <View style={styles.goalRight}>
-          <Text style={styles.goalValue}>8:00 h / day</Text>
-          <TouchableOpacity onPress={() => console.log('Edit Sleep')}>
-            <EditIcon
-              width={wp('5%')}
-              height={wp('5%')}
-              onPress={() => navigation.navigate('GoalSetupScreen')}
-            />
+          <Text style={[styles.goalValue, {color: themeColors.text}]}>
+            8:00 h / day
+          </Text>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('GoalSetupScreen')}>
+            <EditIcon width={wp('5%')} height={wp('5%')} />
           </TouchableOpacity>
         </View>
       </View>
 
-      <View style={styles.divider} />
+      <View style={[styles.divider, {backgroundColor: themeColors.line}]} />
 
-      {/* Active Programs */}
-      <Text style={styles.sectionTitle}>Active program</Text>
+      <Text style={[styles.sectionTitle, {color: themeColors.text}]}>
+        Active program
+      </Text>
 
       {[
         {
@@ -98,14 +108,18 @@ const GoalsAndProgramsScreen = ({navigation}) => {
           <View style={styles.programInfo}>
             <Image source={item.image} style={styles.programImage} />
             <View style={{flex: 1}}>
-              <Text style={styles.programTitle}>{item.label}</Text>
-              <Text style={styles.programDesc}>{item.desc}</Text>
+              <Text style={[styles.programTitle, {color: themeColors.text}]}>
+                {item.label}
+              </Text>
+              <Text style={[styles.programDesc, {color: themeColors.gray}]}>
+                {item.desc}
+              </Text>
             </View>
           </View>
           <Switch
             value={item.value}
             onValueChange={item.onChange}
-            thumbColor={item.value ? colors.primary : '#ccc'}
+            thumbColor={item.value ? themeColors.primary : '#ccc'}
           />
         </View>
       ))}
@@ -122,13 +136,11 @@ const GoalsAndProgramsScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121826',
     padding: wp('5%'),
   },
   sectionTitle: {
     fontSize: wp('4.5%'),
     fontWeight: '600',
-    color: colors.text,
     marginVertical: hp('2%'),
   },
   goalRow: {
@@ -143,7 +155,6 @@ const styles = StyleSheet.create({
   },
   goalLabel: {
     marginLeft: wp('2.5%'),
-    color: '#fff',
     fontSize: wp('4.2%'),
   },
   goalRight: {
@@ -152,13 +163,11 @@ const styles = StyleSheet.create({
     gap: wp('3%'),
   },
   goalValue: {
-    color: '#fff',
     fontSize: wp('4%'),
     marginRight: wp('1%'),
   },
   divider: {
     height: 1,
-    backgroundColor: '#252D41',
     marginVertical: hp('2%'),
   },
   programRow: {
@@ -180,12 +189,10 @@ const styles = StyleSheet.create({
     marginRight: wp('3%'),
   },
   programTitle: {
-    color: '#fff',
     fontSize: wp('4%'),
     fontWeight: '600',
   },
   programDesc: {
-    color: colors.gray,
     fontSize: wp('3.5%'),
     marginTop: hp('0.5%'),
   },

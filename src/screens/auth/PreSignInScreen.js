@@ -10,7 +10,8 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import colors from '../../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
 import CustomButton from '../../components/CustomButton';
 
 import AppleIcon from '../../assets/svgs/AppleIcon.svg';
@@ -18,28 +19,37 @@ import GoogleIcon from '../../assets/svgs/GoogleIcon.svg';
 import EmailIcon from '../../assets/svgs/EmailIcon.svg';
 
 const PreSignInScreen = ({navigation}) => {
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <ImageBackground
         source={require('../../assets/images/presignin-bg.png')}
         style={styles.banner}
         resizeMode="cover"
         imageStyle={styles.bannerImage}>
-        <Text style={styles.title}>CLARITY</Text>
-        <Text style={styles.subtitle}>Your reset begins here.</Text>
+        <Text style={[styles.title, {color: themeColors.bg}]}>CLARITY</Text>
+        <Text style={[styles.subtitle, {color: themeColors.bg}]}>
+          Your reset begins here.
+        </Text>
       </ImageBackground>
+
       <View style={{marginTop: hp('3%')}}>
         <CustomButton
           title="Continue with Apple"
           useGradient={false}
-          btnStyle={{backgroundColor: colors.buttongray}}
+          btnStyle={{backgroundColor: themeColors.buttongray}}
           leftIcon={<AppleIcon width={wp('5%')} height={wp('5%')} />}
         />
 
         <CustomButton
           title="Continue with Google"
           useGradient={false}
-          btnStyle={{marginTop: hp('1.5%'), backgroundColor: colors.buttongray}}
+          btnStyle={{
+            marginTop: hp('1.5%'),
+            backgroundColor: themeColors.buttongray,
+          }}
           leftIcon={<GoogleIcon width={wp('5%')} height={wp('5%')} />}
         />
 
@@ -51,10 +61,11 @@ const PreSignInScreen = ({navigation}) => {
           onPress={() => navigation.navigate('SignInScreen')}
         />
       </View>
-      <Text style={styles.bottomText}>
+
+      <Text style={[styles.bottomText, {color: themeColors.gray}]}>
         Not a member?{' '}
         <Text
-          style={styles.signUpLink}
+          style={[styles.signUpLink, {color: themeColors.primary}]}
           onPress={() => navigation.navigate('SignUpScreen')}>
           Sign Up
         </Text>
@@ -66,7 +77,6 @@ const PreSignInScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     alignItems: 'center',
     paddingHorizontal: wp('5%'),
     paddingTop: hp('4%'),
@@ -84,22 +94,18 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: wp('7%'),
-    color: colors.bg,
     fontWeight: 'bold',
     letterSpacing: 2,
   },
   subtitle: {
     fontSize: wp('4%'),
-    color: colors.bg,
     marginTop: hp('1%'),
   },
   bottomText: {
     marginTop: hp('3%'),
-    color: colors.gray,
     fontSize: wp('3.8%'),
   },
   signUpLink: {
-    color: colors.primary,
     fontWeight: '600',
     textDecorationLine: 'underline',
   },

@@ -4,8 +4,9 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import {useSelector} from 'react-redux';
 import CustomButton from '../../components/CustomButton';
-import colors from '../../constants/colors';
+import {lightTheme, darkTheme} from '../../constants/colors';
 
 import StressLessSvg from '../../assets/svgs/StressLess.svg';
 import RelaxMoreSvg from '../../assets/svgs/RelaxMore.svg';
@@ -43,6 +44,9 @@ const OnboardingScreen = ({navigation}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef(null);
 
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   const handleNext = () => {
     if (currentIndex < onboardingData.length - 1) {
       flatListRef.current.scrollToIndex({index: currentIndex + 1});
@@ -68,8 +72,12 @@ const OnboardingScreen = ({navigation}) => {
         />
       </View>
 
-      <Text style={styles.title}>{item.title}</Text>
-      <Text style={styles.desc}>{item.description}</Text>
+      <Text style={[styles.title, {color: themeColors.text}]}>
+        {item.title}
+      </Text>
+      <Text style={[styles.desc, {color: themeColors.text}]}>
+        {item.description}
+      </Text>
     </View>
   );
 
@@ -82,7 +90,7 @@ const OnboardingScreen = ({navigation}) => {
             styles.dot,
             {
               backgroundColor:
-                currentIndex === index ? colors.primary : colors.gray,
+                currentIndex === index ? themeColors.primary : themeColors.gray,
               width: currentIndex === index ? wp('6%') : wp('2.5%'),
             },
           ]}
@@ -92,7 +100,7 @@ const OnboardingScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <FlatList
         ref={flatListRef}
         data={onboardingData}
@@ -117,7 +125,16 @@ const OnboardingScreen = ({navigation}) => {
           onPress={handleNext}
         />
         <TouchableOpacity onPress={() => navigation.navigate('SignInScreen')}>
-          <Text style={styles.signin}>Sign in</Text>
+          <Text
+            style={[
+              styles.signin,
+              {
+                color: themeColors.text,
+                textDecorationColor: themeColors.text,
+              },
+            ]}>
+            Sign in
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -127,7 +144,6 @@ const OnboardingScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
   slide: {
     width: wp('100%'),
@@ -138,13 +154,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: wp('5.5%'),
     fontWeight: 'bold',
-    color: colors.text,
     marginTop: hp('4%'),
     textAlign: 'center',
   },
   desc: {
     fontSize: wp('4%'),
-    color: colors.text,
     marginTop: hp('1%'),
     textAlign: 'center',
     width: wp(60),
@@ -155,7 +169,6 @@ const styles = StyleSheet.create({
     marginTop: hp('1%'),
   },
   dot: {
-    width: wp('2.5%'),
     height: wp('2.5%'),
     borderRadius: wp('2%'),
     marginHorizontal: wp('1%'),
@@ -165,9 +178,7 @@ const styles = StyleSheet.create({
     paddingVertical: hp('5%'),
   },
   signin: {
-    color: colors.text,
     fontSize: wp('4%'),
-    textDecorationColor: colors.text,
     textDecorationStyle: 'solid',
     textDecorationLine: 'underline',
     padding: hp(1),

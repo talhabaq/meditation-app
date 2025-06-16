@@ -1,5 +1,7 @@
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {useSelector} from 'react-redux';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 // SVGs
 import HomeOn from '../assets/svgs/HomeOn.svg';
@@ -11,23 +13,28 @@ import ProgressOff from '../assets/svgs/ProgressOff.svg';
 import SettingsOn from '../assets/svgs/SettingsOn.svg';
 import SettingsOff from '../assets/svgs/SettingsOff.svg';
 
+// Screens
 import Home from '../screens/dashboard/Home';
 import Discover from '../screens/dashboard/Discover';
 import Progress from '../screens/dashboard/Progress';
 import Settings from '../screens/dashboard/Settings';
-import colors from '../constants/colors';
-import {heightPercentageToDP} from 'react-native-responsive-screen';
+
+// Theme Colors
+import {lightTheme, darkTheme} from '../constants/colors';
 
 const Tab = createBottomTabNavigator();
 
 const BottomTabNavigator = () => {
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   return (
     <Tab.Navigator
       screenOptions={({route}) => ({
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#1E293B',
-          height: heightPercentageToDP(9),
+          backgroundColor: themeColors.bg,
+          height: hp(9),
           borderTopWidth: 0,
         },
         tabBarShowLabel: true,
@@ -64,8 +71,8 @@ const BottomTabNavigator = () => {
               return null;
           }
         },
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.text,
+        tabBarActiveTintColor: themeColors.primary,
+        tabBarInactiveTintColor: themeColors.gray,
       })}>
       <Tab.Screen name="Home" component={Home} />
       <Tab.Screen name="Discover" component={Discover} />

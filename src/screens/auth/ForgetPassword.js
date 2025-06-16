@@ -1,24 +1,24 @@
 import React, {useState} from 'react';
 import {
   View,
-  Text,
-  StyleSheet,
   KeyboardAvoidingView,
-  Platform,
   TouchableWithoutFeedback,
   Keyboard,
-  Image,
+  StyleSheet,
   ScrollView,
+  Platform,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
+
 import SuccessSVG from '../../assets/svgs/Success.svg';
 import CustomHeader from '../../components/CustomHeader';
 import CustomInput from '../../components/CustomInput';
 import CustomButton from '../../components/CustomButton';
-import colors from '../../constants/colors';
 import CustomSectionHeading from '../../components/CustomSectionHeading';
 
 const ForgetPassword = ({navigation}) => {
@@ -27,13 +27,14 @@ const ForgetPassword = ({navigation}) => {
   const [newPass, setNewPass] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
 
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   const handleEmailSubmit = () => {
-    // You can validate email here
     setScreenIndex(1);
   };
 
   const handleResetPassword = () => {
-    // You can validate password match here
     setScreenIndex(2);
   };
 
@@ -115,6 +116,7 @@ const ForgetPassword = ({navigation}) => {
             />
           </View>
         );
+
       default:
         return null;
     }
@@ -126,7 +128,9 @@ const ForgetPassword = ({navigation}) => {
       behavior={Platform.OS === 'ios' ? 'padding' : null}
       keyboardVerticalOffset={hp('6%')}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView style={styles.container}>
+        <ScrollView
+          style={[styles.container, {backgroundColor: themeColors.bg}]}
+          contentContainerStyle={{paddingBottom: hp('5%')}}>
           <CustomHeader />
           {renderScreen()}
         </ScrollView>
@@ -138,7 +142,6 @@ const ForgetPassword = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
     paddingTop: hp('2%'),
   },
@@ -152,20 +155,6 @@ const styles = StyleSheet.create({
     width: wp('40%'),
     height: wp('40%'),
     marginBottom: hp('4%'),
-  },
-  successTitle: {
-    fontSize: wp('6%'),
-    fontWeight: '700',
-    color: colors.text,
-    marginBottom: hp('1%'),
-    textAlign: 'center',
-  },
-  successText: {
-    color: colors.gray,
-    fontSize: wp('4%'),
-    marginBottom: hp('4%'),
-    textAlign: 'center',
-    lineHeight: hp('2.8%'),
   },
 });
 

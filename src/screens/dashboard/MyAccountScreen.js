@@ -7,6 +7,7 @@ import {
   Switch,
   ScrollView,
 } from 'react-native';
+import {useSelector, useDispatch} from 'react-redux';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -14,27 +15,37 @@ import {
 
 import CustomInput from '../../components/CustomInput';
 import CustomButton from '../../components/CustomButton';
+import CustomHeader from '../../components/CustomHeader';
 
 import MaleIcon from '../../assets/svgs/MaleIcon.svg';
 import FemaleIcon from '../../assets/svgs/FemaleIcon.svg';
 import DropdownIcon from '../../assets/svgs/DropdownIcon.svg';
 import ArrowRight from '../../assets/svgs/ArrowRight.svg';
-import CustomHeader from '../../components/CustomHeader';
+
+import {lightTheme, darkTheme} from '../../constants/colors';
+import {setTheme} from '../../redux/themeSlice';
 
 const MyAccountScreen = () => {
+  const theme = useSelector(state => state.theme.theme);
+  const dispatch = useDispatch();
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   const [gender, setGender] = useState('Male');
   const [unit, setUnit] = useState('Metric');
-  const [darkMode, setDarkMode] = useState(false);
-
   const [fullName, setFullName] = useState('John Doe');
   const [email, setEmail] = useState('john.doe@mail.com');
   const [birthday, setBirthday] = useState('11 April 1998');
   const [height, setHeight] = useState('175');
   const [weight, setWeight] = useState('65');
 
+  const toggleTheme = () => {
+    dispatch(setTheme(theme === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <CustomHeader title={'My Account'} style={styles.header} />
+
       <CustomInput
         placeholder="Full name"
         value={fullName}
@@ -60,7 +71,6 @@ const MyAccountScreen = () => {
           value={height}
           onChangeText={setHeight}
           rightIcon={DropdownIcon}
-          onRightIconPress={() => {}}
           inputStyle={styles.halfInput}
         />
         <CustomInput
@@ -68,21 +78,29 @@ const MyAccountScreen = () => {
           value={weight}
           onChangeText={setWeight}
           rightIcon={DropdownIcon}
-          onRightIconPress={() => {}}
           inputStyle={styles.halfInput}
         />
       </View>
 
-      <Text style={styles.sectionLabel}>Gender</Text>
+      <Text style={[styles.sectionLabel, {color: themeColors.text}]}>
+        Gender
+      </Text>
       <View style={styles.row}>
         <TouchableOpacity
           onPress={() => setGender('Male')}
-          style={[styles.genderBtn, gender === 'Male' && styles.selectedBtn]}>
+          style={[
+            styles.genderBtn,
+            gender === 'Male' && {
+              borderColor: themeColors.primary,
+              backgroundColor: themeColors.selected,
+            },
+          ]}>
           <MaleIcon />
           <Text
             style={[
               styles.genderText,
-              gender === 'Male' && styles.selectedText,
+              {color: themeColors.text},
+              gender === 'Male' && {color: themeColors.primary, fontWeight: 'bold'},
             ]}>
             Male
           </Text>
@@ -90,73 +108,78 @@ const MyAccountScreen = () => {
 
         <TouchableOpacity
           onPress={() => setGender('Female')}
-          style={[styles.genderBtn, gender === 'Female' && styles.selectedBtn]}>
+          style={[
+            styles.genderBtn,
+            gender === 'Female' && {
+              borderColor: themeColors.primary,
+              backgroundColor: themeColors.selected,
+            },
+          ]}>
           <FemaleIcon />
           <Text
             style={[
               styles.genderText,
-              gender === 'Female' && styles.selectedText,
+              {color: themeColors.text},
+              gender === 'Female' && {color: themeColors.primary, fontWeight: 'bold'},
             ]}>
             Female
           </Text>
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.sectionLabel}>App settings</Text>
+      <Text style={[styles.sectionLabel, {color: themeColors.text}]}>
+        App settings
+      </Text>
 
       {/* Unit Toggle */}
       <View style={styles.row}>
-        <TouchableOpacity
-          onPress={() => setUnit('Metric')}
-          style={[styles.toggleBtn, unit === 'Metric' && styles.activeToggle]}>
-          <Text
+        {['Metric', 'Imperial'].map(unitOption => (
+          <TouchableOpacity
+            key={unitOption}
+            onPress={() => setUnit(unitOption)}
             style={[
-              styles.toggleText,
-              unit === 'Metric' && styles.activeToggleText,
+              styles.toggleBtn,
+              {
+                backgroundColor:
+                  unit === unitOption ? themeColors.primary : themeColors.buttongray,
+              },
             ]}>
-            Metric
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => setUnit('Imperial')}
-          style={[
-            styles.toggleBtn,
-            unit === 'Imperial' && styles.activeToggle,
-          ]}>
-          <Text
-            style={[
-              styles.toggleText,
-              unit === 'Imperial' && styles.activeToggleText,
-            ]}>
-            Imperial
-          </Text>
-        </TouchableOpacity>
+            <Text
+              style={{
+                color:
+                  unit === unitOption ? themeColors.text : themeColors.gray,
+                fontWeight: '600',
+              }}>
+              {unitOption}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
-      {/* Dark Mode */}
+      {/* Dark Mode Toggle */}
       <View style={styles.settingRow}>
-        <Text style={styles.settingLabel}>Dark Mode</Text>
+        <Text style={[styles.settingLabel, {color: themeColors.text}]}>Dark Mode</Text>
         <Switch
-          value={darkMode}
-          onValueChange={setDarkMode}
-          thumbColor={darkMode ? '#1DAC92' : '#ccc'}
+          value={theme === 'dark'}
+          onValueChange={toggleTheme}
+          thumbColor={theme === 'dark' ? themeColors.primary : '#ccc'}
         />
       </View>
 
       {/* Language */}
       <TouchableOpacity style={styles.settingRow}>
-        <Text style={styles.settingLabel}>Language</Text>
+        <Text style={[styles.settingLabel, {color: themeColors.text}]}>Language</Text>
         <View style={styles.rightRow}>
-          <Text style={styles.valueText}>English</Text>
+          <Text style={[styles.valueText, {color: themeColors.text}]}>English</Text>
           <ArrowRight width={wp('4%')} height={hp('2.2%')} />
         </View>
       </TouchableOpacity>
 
       {/* Country */}
       <TouchableOpacity style={styles.settingRow}>
-        <Text style={styles.settingLabel}>Country</Text>
+        <Text style={[styles.settingLabel, {color: themeColors.text}]}>Country</Text>
         <View style={styles.rightRow}>
-          <Text style={styles.valueText}>USA</Text>
+          <Text style={[styles.valueText, {color: themeColors.text}]}>USA</Text>
           <ArrowRight width={wp('4%')} height={hp('2.2%')} />
         </View>
       </TouchableOpacity>
@@ -173,7 +196,6 @@ const MyAccountScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121826',
     padding: wp('5%'),
   },
   header: {
@@ -189,7 +211,6 @@ const styles = StyleSheet.create({
   },
   sectionLabel: {
     fontSize: wp('4.2%'),
-    color: '#fff',
     marginVertical: hp('2%'),
     fontWeight: '600',
   },
@@ -197,7 +218,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#252D41',
     borderRadius: 10,
     paddingVertical: hp('1.3%'),
     paddingHorizontal: wp('4%'),
@@ -205,35 +225,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: wp('2%'),
   },
-  selectedBtn: {
-    borderColor: '#1DAC92',
-    backgroundColor: '#1DAC9244',
-  },
   genderText: {
     marginLeft: wp('2%'),
-    color: '#fff',
     fontSize: wp('4%'),
-  },
-  selectedText: {
-    color: '#1DAC92',
-    fontWeight: 'bold',
   },
   toggleBtn: {
     flex: 1,
     paddingVertical: hp('1.2%'),
-    backgroundColor: '#252D41',
     borderRadius: 10,
     alignItems: 'center',
-  },
-  activeToggle: {
-    backgroundColor: '#1DAC92',
-  },
-  toggleText: {
-    color: '#94A3B8',
-    fontWeight: '600',
-  },
-  activeToggleText: {
-    color: '#fff',
   },
   settingRow: {
     flexDirection: 'row',
@@ -243,11 +243,9 @@ const styles = StyleSheet.create({
   },
   settingLabel: {
     fontSize: wp('4.2%'),
-    color: '#fff',
   },
   valueText: {
     fontSize: wp('4%'),
-    color: '#fff',
     marginRight: wp('2%'),
   },
   rightRow: {

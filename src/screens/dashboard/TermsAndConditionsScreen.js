@@ -1,14 +1,19 @@
 import React from 'react';
 import {View, Text, StyleSheet, ScrollView} from 'react-native';
+import {useSelector} from 'react-redux';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 
 import CustomHeader from '../../components/CustomHeader';
-import colors from '../../constants/colors';
+import themeColors from '../../constants/colors';
 
 const TermsAndConditionsScreen = () => {
+  const theme = useSelector(state => state.theme.theme);
+  const colors = themeColors[theme];
+  const styles = getStyles(colors);
+
   return (
     <View style={styles.container}>
       <CustomHeader title="Terms and conditions" />
@@ -16,7 +21,6 @@ const TermsAndConditionsScreen = () => {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
-        {/* Section 1 */}
         <Text style={styles.heading}>1. Acceptance of Terms</Text>
         <Text style={styles.paragraph}>
           By downloading, installing, accessing, or using [Your Mobile App
@@ -25,7 +29,6 @@ const TermsAndConditionsScreen = () => {
           any part of these terms, you may not use our app.
         </Text>
 
-        {/* Section 2 */}
         <Text style={styles.heading}>2. License</Text>
         <Text style={styles.paragraph}>
           We grant you a non-exclusive, non-transferable, limited license to use
@@ -34,7 +37,6 @@ const TermsAndConditionsScreen = () => {
           of service.
         </Text>
 
-        {/* Section 3 */}
         <Text style={styles.heading}>3. User Account</Text>
         <Text style={styles.paragraph}>
           Some features of [Your Mobile App Name] may require you to create an
@@ -45,7 +47,6 @@ const TermsAndConditionsScreen = () => {
           information to keep it accurate, current, and complete.
         </Text>
 
-        {/* Section 4 */}
         <Text style={styles.heading}>4. Use of the App</Text>
         <Text style={styles.paragraph}>
           You agree to use [Your Mobile App Name] only for lawful purposes and
@@ -57,28 +58,28 @@ const TermsAndConditionsScreen = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#121826',
-    paddingHorizontal: wp('5%'),
-  },
-  scrollContent: {
-    paddingBottom: hp('4%'),
-    paddingTop: hp('2%'),
-  },
-  heading: {
-    fontSize: wp('4.2%'),
-    color: colors.text,
-    fontWeight: '600',
-    marginTop: hp('2.5%'),
-    marginBottom: hp('0.8%'),
-  },
-  paragraph: {
-    fontSize: wp('3.6%'),
-    color: colors.gray,
-    lineHeight: hp('2.8%'),
-  },
-});
-
+const getStyles = colors =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.bg,
+      paddingHorizontal: wp('5%'),
+    },
+    scrollContent: {
+      paddingBottom: hp('4%'),
+      paddingTop: hp('2%'),
+    },
+    heading: {
+      fontSize: wp('4.2%'),
+      color: colors.text,
+      fontWeight: '600',
+      marginTop: hp('2.5%'),
+      marginBottom: hp('0.8%'),
+    },
+    paragraph: {
+      fontSize: wp('3.6%'),
+      color: colors.gray,
+      lineHeight: hp('2.8%'),
+    },
+  });
 export default TermsAndConditionsScreen;

@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {Picker} from '@react-native-picker/picker';
+import {useSelector} from 'react-redux';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -8,11 +9,14 @@ import {
 
 import CustomHeader from '../../components/CustomHeader';
 import CustomButton from '../../components/CustomButton';
-import LeafIcon from '../../assets/svgs/MindIcon.svg'; // Replace with your actual SVG
+import LeafIcon from '../../assets/svgs/MindIcon.svg';
 
-import colors from '../../constants/colors';
+import {lightTheme, darkTheme} from '../../constants/colors';
 
 const GoalSetupScreen = () => {
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   const [selectedHour, setSelectedHour] = useState('10');
   const [selectedMinute, setSelectedMinute] = useState('00');
 
@@ -22,26 +26,32 @@ const GoalSetupScreen = () => {
   const minutes = [...Array(60)].map((_, i) => i.toString().padStart(2, '0'));
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <CustomHeader title="My goal" />
 
-      {/* Leaf Icon */}
       <View style={styles.iconContainer}>
         <LeafIcon width={wp('20%')} height={wp('20%')} />
       </View>
 
-      {/* Headings */}
-      <Text style={styles.goalTitle}>Mindful minutes</Text>
-      <Text style={styles.subText}>
+      <Text style={[styles.goalTitle, {color: themeColors.text}]}>
+        Mindful minutes
+      </Text>
+      <Text style={[styles.subText, {color: themeColors.gray}]}>
         How many minutes per day{'\n'}would you like to meditate?
       </Text>
 
-      {/* Time Pickers */}
-      <View style={styles.pickerRow}>
+      <View
+        style={[
+          styles.pickerRow,
+          {
+            backgroundColor: themeColors.buttongray,
+            borderColor: themeColors.primary,
+          },
+        ]}>
         <Picker
           selectedValue={selectedHour}
           onValueChange={setSelectedHour}
-          style={styles.picker}>
+          style={[styles.picker, {color: themeColors.text}]}>
           {hours.map(h => (
             <Picker.Item label={h} value={h} key={h} />
           ))}
@@ -50,14 +60,14 @@ const GoalSetupScreen = () => {
         <Picker
           selectedValue={selectedMinute}
           onValueChange={setSelectedMinute}
-          style={styles.picker}>
+          style={[styles.picker, {color: themeColors.text}]}>
           {minutes.map(m => (
             <Picker.Item label={m} value={m} key={m} />
           ))}
         </Picker>
 
         <View style={styles.minLabel}>
-          <Text style={styles.minText}>MIN</Text>
+          <Text style={[styles.minText, {color: themeColors.text}]}>MIN</Text>
         </View>
       </View>
 
@@ -75,7 +85,6 @@ const GoalSetupScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121826',
     padding: wp('5%'),
   },
   iconContainer: {
@@ -86,14 +95,12 @@ const styles = StyleSheet.create({
   },
   goalTitle: {
     fontSize: wp('5%'),
-    color: '#fff',
     fontWeight: '700',
     textAlign: 'center',
     marginTop: hp('1%'),
   },
   subText: {
     fontSize: wp('3.7%'),
-    color: colors.gray,
     textAlign: 'center',
     marginVertical: hp('1%'),
     lineHeight: hp('2.7%'),
@@ -101,16 +108,13 @@ const styles = StyleSheet.create({
   pickerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: '#2B3240',
     borderRadius: wp('3%'),
-    borderColor: colors.primary,
     borderWidth: 1,
     marginVertical: hp('3%'),
   },
   picker: {
     flex: 1,
     height: hp('9%'),
-    color: '#fff',
   },
   minLabel: {
     justifyContent: 'center',
@@ -119,7 +123,6 @@ const styles = StyleSheet.create({
   },
   minText: {
     fontSize: wp('4%'),
-    color: '#fff',
     fontWeight: '600',
   },
   saveButton: {

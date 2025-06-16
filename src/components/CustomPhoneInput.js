@@ -13,7 +13,8 @@ import {
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../constants/colors';
 
 const countryList = [
   {code: '+1', name: 'US', flag: '🇺🇸'},
@@ -27,6 +28,9 @@ const CustomPhoneInput = ({value, onChangeText}) => {
   const [selectedCountry, setSelectedCountry] = useState(countryList[0]);
   const [isFocused, setIsFocused] = useState(false);
 
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   const handleCountrySelect = country => {
     setSelectedCountry(country);
     setModalVisible(false);
@@ -37,7 +41,10 @@ const CustomPhoneInput = ({value, onChangeText}) => {
       <View
         style={[
           styles.inputWrapper,
-          isFocused && {borderColor: colors.primary},
+          {
+            backgroundColor: themeColors.buttongray,
+            borderColor: isFocused ? themeColors.primary : 'transparent',
+          },
         ]}>
         {/* Country Code Picker */}
         <TouchableOpacity
@@ -48,7 +55,7 @@ const CustomPhoneInput = ({value, onChangeText}) => {
           <Icon
             name="chevron-down"
             size={wp('4%')}
-            color={colors.text}
+            color={themeColors.text}
             style={{marginLeft: wp('1%')}}
           />
         </TouchableOpacity>
@@ -61,8 +68,8 @@ const CustomPhoneInput = ({value, onChangeText}) => {
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={`${selectedCountry.code} 8888 8888 888`}
-          placeholderTextColor={colors.text}
-          style={styles.input}
+          placeholderTextColor={themeColors.gray}
+          style={[styles.input, {color: themeColors.text}]}
         />
       </View>
 
@@ -71,7 +78,8 @@ const CustomPhoneInput = ({value, onChangeText}) => {
         <TouchableOpacity
           style={styles.modalOverlay}
           onPress={() => setModalVisible(false)}>
-          <View style={styles.modalContent}>
+          <View
+            style={[styles.modalContent, {backgroundColor: themeColors.bg}]}>
             <FlatList
               data={countryList}
               keyExtractor={(item, index) => index.toString()}
@@ -79,7 +87,7 @@ const CustomPhoneInput = ({value, onChangeText}) => {
                 <TouchableOpacity
                   style={styles.countryItem}
                   onPress={() => handleCountrySelect(item)}>
-                  <Text style={styles.countryText}>
+                  <Text style={[styles.countryText, {color: themeColors.text}]}>
                     {item.flag} {item.name} ({item.code})
                   </Text>
                 </TouchableOpacity>
@@ -96,13 +104,11 @@ const styles = StyleSheet.create({
   inputWrapper: {
     width: wp('90%'),
     height: hp('7.5%'),
-    backgroundColor: '#2B3240',
     borderRadius: wp('3%'),
     paddingHorizontal: wp('4%'),
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'transparent',
     alignSelf: 'center',
     marginBottom: hp('2%'),
   },
@@ -116,7 +122,6 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    color: colors.text,
     fontSize: wp('4%'),
   },
   modalOverlay: {
@@ -127,7 +132,6 @@ const styles = StyleSheet.create({
   },
   modalContent: {
     width: wp('80%'),
-    backgroundColor: colors.bg,
     borderRadius: wp('3%'),
     padding: wp('4%'),
   },
@@ -135,7 +139,6 @@ const styles = StyleSheet.create({
     paddingVertical: hp('1.5%'),
   },
   countryText: {
-    color: colors.text,
     fontSize: wp('4%'),
   },
 });

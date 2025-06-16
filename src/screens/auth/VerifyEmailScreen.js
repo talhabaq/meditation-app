@@ -12,7 +12,9 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import colors from '../../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
+
 import CustomHeader from '../../components/CustomHeader';
 import CustomSectionHeading from '../../components/CustomSectionHeading';
 import CustomInput from '../../components/CustomInput';
@@ -21,13 +23,16 @@ import CustomButton from '../../components/CustomButton';
 const VerifyEmailScreen = ({navigation}) => {
   const [email, setEmail] = useState('');
 
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   return (
     <KeyboardAvoidingView
       style={{flex: 1}}
       behavior={Platform.OS === 'ios' ? 'padding' : null}
       keyboardVerticalOffset={hp('6%')}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.container}>
+        <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
           <CustomHeader />
 
           <ScrollView
@@ -62,7 +67,6 @@ const VerifyEmailScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
   },
   scrollArea: {

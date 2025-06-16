@@ -6,10 +6,13 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import colors from '../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../constants/colors';
 
 const CustomHeader = ({title, style = {}, backIcon = true}) => {
   const navigation = useNavigation();
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
 
   return (
     <View style={[styles.container, style]}>
@@ -17,11 +20,17 @@ const CustomHeader = ({title, style = {}, backIcon = true}) => {
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}>
-          <Ionicons name="chevron-back" size={wp('6%')} color={colors.text} />
+          <Ionicons
+            name="chevron-back"
+            size={wp('6%')}
+            color={themeColors.text}
+          />
         </TouchableOpacity>
       )}
 
-      {title ? <Text style={styles.title}>{title}</Text> : null}
+      {title ? (
+        <Text style={[styles.title, {color: themeColors.text}]}>{title}</Text>
+      ) : null}
     </View>
   );
 };
@@ -41,7 +50,6 @@ const styles = StyleSheet.create({
     padding: wp('1%'),
   },
   title: {
-    color: colors.text,
     fontSize: wp('5%'),
     fontWeight: '600',
     textAlign: 'center',

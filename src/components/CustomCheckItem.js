@@ -4,15 +4,20 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import colors from '../constants/colors';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../constants/colors';
+
 import CheckOn from '../assets/svgs/CheckOn.svg';
 import CheckOff from '../assets/svgs/CheckOff.svg';
 
 const CustomCheckItem = ({checked, onPress, children}) => {
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
+
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={[styles.row, checked ? styles.rowSelected : null]}
+      style={[styles.row, checked && {backgroundColor: themeColors.selected}]}
       activeOpacity={0.7}>
       <View style={styles.icon}>
         {checked ? (
@@ -21,7 +26,7 @@ const CustomCheckItem = ({checked, onPress, children}) => {
           <CheckOff width={wp('5.5%')} height={wp('5.5%')} />
         )}
       </View>
-      <Text style={styles.text}>{children}</Text>
+      <Text style={[styles.text, {color: themeColors.text}]}>{children}</Text>
     </TouchableOpacity>
   );
 };
@@ -36,15 +41,11 @@ const styles = StyleSheet.create({
     marginBottom: hp('2%'),
     backgroundColor: 'transparent',
   },
-  rowSelected: {
-    backgroundColor: colors.selected, // or use colors.primary
-  },
   icon: {
     marginRight: wp('3%'),
     marginTop: hp('0.2%'),
   },
   text: {
-    color: colors.text,
     fontSize: wp('3.8%'),
     flex: 1,
   },

@@ -6,22 +6,25 @@ import {
 } from 'react-native-responsive-screen';
 import {AnimatedCircularProgress} from 'react-native-circular-progress';
 import {useNavigation} from '@react-navigation/native';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
+
 import CustomCheckItem from '../../components/CustomCheckItem';
 import CustomButton from '../../components/CustomButton';
 import CustomHeader from '../../components/CustomHeader';
-import colors from '../../constants/colors';
 import CheckOn from '../../assets/svgs/CheckOn.svg';
 import CheckOff from '../../assets/svgs/CheckOff.svg';
 
 const SignUpOnboarding = () => {
   const navigation = useNavigation();
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
 
   const [step, setStep] = useState(1);
   const [selectedGoals, setSelectedGoals] = useState([]);
   const [selectedExperiences, setSelectedExperiences] = useState([]);
   const [meditationExperience, setMeditationExperience] = useState('');
   const [mindfulMinutes, setMindfulMinutes] = useState(6);
-  const [selectedSounds, setSelectedSounds] = useState([]);
   const [progress, setProgress] = useState(0);
   const [currentTask, setCurrentTask] = useState(0);
 
@@ -59,26 +62,35 @@ const SignUpOnboarding = () => {
       case 1:
         return (
           <>
-            <Text style={styles.title}>What would you like to achieve?</Text>
+            <Text style={[styles.title, {color: themeColors.text}]}>
+              What would you like to achieve?
+            </Text>
             {['Relax more', 'Sleep Better', 'Learn to meditate'].map(goal => (
               <TouchableOpacity
                 key={goal}
                 style={[
                   styles.optionBox,
-                  selectedGoals.includes(goal) && styles.optionSelected,
+                  {
+                    backgroundColor: selectedGoals.includes(goal)
+                      ? themeColors.selected
+                      : themeColors.buttongray,
+                  },
                 ]}
                 onPress={() =>
                   toggleSelection(goal, selectedGoals, setSelectedGoals)
                 }>
-                <Text style={styles.optionText}>{goal}</Text>
+                <Text style={[styles.optionText, {color: themeColors.text}]}>
+                  {goal}
+                </Text>
               </TouchableOpacity>
             ))}
           </>
         );
+
       case 2:
         return (
           <>
-            <Text style={styles.title}>
+            <Text style={[styles.title, {color: themeColors.text}]}>
               Do you experience any of following?
             </Text>
             {[
@@ -102,10 +114,11 @@ const SignUpOnboarding = () => {
             ))}
           </>
         );
+
       case 3:
         return (
           <>
-            <Text style={styles.title}>
+            <Text style={[styles.title, {color: themeColors.text}]}>
               Do you have experience with meditation?
             </Text>
             {['Yes', 'No', 'A bit'].map(option => (
@@ -118,10 +131,11 @@ const SignUpOnboarding = () => {
             ))}
           </>
         );
+
       case 4:
         return (
           <>
-            <Text style={styles.title}>
+            <Text style={[styles.title, {color: themeColors.text}]}>
               How many mindful minutes would you like to have in a day?
             </Text>
             <View style={styles.minutesRow}>
@@ -130,20 +144,30 @@ const SignUpOnboarding = () => {
                   key={min}
                   style={[
                     styles.minuteBox,
-                    mindfulMinutes === min && styles.minuteSelected,
+                    {
+                      backgroundColor:
+                        mindfulMinutes === min
+                          ? themeColors.primary
+                          : themeColors.buttongray,
+                    },
                   ]}
                   onPress={() => setMindfulMinutes(min)}>
-                  <Text style={styles.minuteText}>{min}</Text>
+                  <Text style={[styles.minuteText, {color: themeColors.text}]}>
+                    {min}
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
           </>
         );
+
       case 5:
         return (
           <View style={styles.progressContainer}>
-            <Text style={styles.progressTitle}>Thank you for sharing</Text>
-            <Text style={styles.progressSubText}>
+            <Text style={[styles.progressTitle, {color: themeColors.text}]}>
+              Thank you for sharing
+            </Text>
+            <Text style={[styles.progressSubText, {color: themeColors.text}]}>
               We are taking your data to{'\n'}create personalized app
               experience.
             </Text>
@@ -152,12 +176,13 @@ const SignUpOnboarding = () => {
               size={wp('60%')}
               width={wp('4%')}
               fill={progress}
-              tintColor={colors.primary}
-              backgroundColor="#1C1C1E"
+              tintColor={themeColors.primary}
+              backgroundColor={themeColors.buttongray}
               duration={1000}
               style={{marginVertical: hp('5%')}}>
               {fill => (
-                <Text style={styles.progressPercent}>
+                <Text
+                  style={[styles.progressPercent, {color: themeColors.text}]}>
                   {`${Math.round(fill)}%`}
                 </Text>
               )}
@@ -177,42 +202,26 @@ const SignUpOnboarding = () => {
                       <CheckOff width={wp('4.5%')} height={wp('4.5%')} />
                     )}
                   </View>
-                  <Text style={styles.taskText}>{task}</Text>
+                  <Text style={[styles.taskText, {color: themeColors.text}]}>
+                    {task}
+                  </Text>
                 </View>
               ))}
             </View>
           </View>
         );
+
       default:
-        return (
-          <>
-            <Text style={styles.title}>What would you like to achieve?</Text>
-            {['Relax more', 'Sleep Better', 'Learn to meditate'].map(goal => (
-              <TouchableOpacity
-                key={goal}
-                style={[
-                  styles.optionBox,
-                  selectedGoals.includes(goal) && styles.optionSelected,
-                ]}
-                onPress={() =>
-                  toggleSelection(goal, selectedGoals, setSelectedGoals)
-                }>
-                <Text style={styles.optionText}>{goal}</Text>
-              </TouchableOpacity>
-            ))}
-          </>
-        );
+        return null;
     }
   };
 
   const handleNext = () => {
-    if (step < 5) {
-      setStep(step + 1);
-    }
+    if (step < 5) setStep(step + 1);
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <CustomHeader title="My goals" />
 
       {step < 6 && (
@@ -232,6 +241,7 @@ const SignUpOnboarding = () => {
                     ? 70
                     : 100
                 }%`,
+                backgroundColor: themeColors.primary,
               },
             ]}
           />
@@ -254,7 +264,6 @@ const SignUpOnboarding = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
   content: {
     flex: 1,
@@ -263,24 +272,18 @@ const styles = StyleSheet.create({
   title: {
     fontSize: wp('5%'),
     fontWeight: 'bold',
-    color: colors.text,
     marginBottom: hp('3%'),
     alignSelf: 'center',
     width: wp(45),
     textAlign: 'center',
   },
   optionBox: {
-    backgroundColor: colors.buttongray,
     padding: hp('3%'),
     borderRadius: wp('3%'),
     marginBottom: hp('2%'),
   },
-  optionSelected: {
-    backgroundColor: colors.selected,
-  },
   optionText: {
     fontSize: wp('4%'),
-    color: colors.text,
   },
   minutesRow: {
     flexDirection: 'row',
@@ -291,27 +294,20 @@ const styles = StyleSheet.create({
     width: wp('12%'),
     height: wp('12%'),
     borderRadius: wp('2%'),
-    backgroundColor: colors.buttongray,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  minuteSelected: {
-    backgroundColor: colors.primary,
-  },
   minuteText: {
     fontSize: wp('4.5%'),
-    color: colors.text,
   },
   progressBarContainer: {
     height: hp('0.8%'),
-    backgroundColor: '#4a5568',
     borderRadius: wp('2%'),
     overflow: 'hidden',
     marginBottom: hp('3%'),
   },
   progressBar: {
     height: '100%',
-    backgroundColor: colors.primary,
   },
   progressContainer: {
     flex: 1,
@@ -322,18 +318,15 @@ const styles = StyleSheet.create({
   progressTitle: {
     fontSize: wp('5.2%'),
     fontWeight: 'bold',
-    color: colors.text,
     marginBottom: hp('1.5%'),
     textAlign: 'center',
   },
   progressSubText: {
     fontSize: wp('3.5%'),
-    color: colors.text,
     textAlign: 'center',
   },
   progressPercent: {
     fontSize: wp('10%'),
-    color: colors.text,
     fontWeight: 'bold',
   },
   taskList: {
@@ -350,7 +343,6 @@ const styles = StyleSheet.create({
   },
   taskText: {
     fontSize: wp('4%'),
-    color: colors.text,
   },
 });
 

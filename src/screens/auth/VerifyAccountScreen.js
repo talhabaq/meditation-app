@@ -4,16 +4,21 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import {useSelector} from 'react-redux';
+import {lightTheme, darkTheme} from '../../constants/colors';
+
 import CustomHeader from '../../components/CustomHeader';
 import CustomButton from '../../components/CustomButton';
 import CustomSectionHeading from '../../components/CustomSectionHeading';
-import colors from '../../constants/colors';
 
 import EmailIcon from '../../assets/svgs/Email.svg';
 import PhoneIcon from '../../assets/svgs/PhoneIcon.svg';
 
 const VerifyAccountScreen = ({navigation}) => {
   const [selected, setSelected] = useState('phone');
+
+  const theme = useSelector(state => state.theme.theme);
+  const themeColors = theme === 'dark' ? darkTheme : lightTheme;
 
   const OptionBox = ({id, title, subtitle, IconComponent}) => {
     const isActive = selected === id;
@@ -23,21 +28,40 @@ const VerifyAccountScreen = ({navigation}) => {
         activeOpacity={0.8}
         style={[
           styles.optionBox,
-          isActive ? styles.optionBoxActive : styles.optionBoxInactive,
+          {
+            backgroundColor: isActive
+              ? themeColors.primary
+              : themeColors.buttongray,
+          },
         ]}>
-        <View style={styles.iconWrapper}>
+        <View
+          style={[
+            styles.iconWrapper,
+            {
+              backgroundColor: isActive
+                ? themeColors.text
+                : themeColors.primary,
+            },
+          ]}>
           <IconComponent
             width={wp('6%')}
             height={wp('6%')}
-            color={isActive ? colors.text : colors.primary}
+            color={isActive ? themeColors.bg : themeColors.text}
           />
         </View>
         <View>
-          <Text style={[styles.optionTitle, isActive && {color: colors.text}]}>
+          <Text
+            style={[
+              styles.optionTitle,
+              {color: isActive ? themeColors.text : themeColors.text},
+            ]}>
             {title}
           </Text>
           <Text
-            style={[styles.optionSubtitle, isActive && {color: colors.text}]}>
+            style={[
+              styles.optionSubtitle,
+              {color: isActive ? themeColors.text : themeColors.text},
+            ]}>
             {subtitle}
           </Text>
         </View>
@@ -46,7 +70,7 @@ const VerifyAccountScreen = ({navigation}) => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: themeColors.bg}]}>
       <CustomHeader />
       <View style={{marginTop: hp('8%')}}>
         <CustomSectionHeading
@@ -83,7 +107,6 @@ const VerifyAccountScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     paddingHorizontal: wp('5%'),
   },
   optionBox: {
@@ -93,26 +116,17 @@ const styles = StyleSheet.create({
     padding: wp('4%'),
     marginBottom: hp('1.5%'),
   },
-  optionBoxInactive: {
-    backgroundColor: colors.buttongray,
-  },
-  optionBoxActive: {
-    backgroundColor: colors.primary,
-  },
   iconWrapper: {
     marginRight: wp('4%'),
-    backgroundColor: colors.text,
     borderRadius: wp('3%'),
     padding: wp('2%'),
   },
   optionTitle: {
     fontSize: wp('4.5%'),
     fontWeight: '600',
-    color: colors.text,
   },
   optionSubtitle: {
     fontSize: wp('3.5%'),
-    color: colors.text,
     marginTop: hp('0.5%'),
   },
 });
